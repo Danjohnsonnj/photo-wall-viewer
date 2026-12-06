@@ -13,7 +13,7 @@ export interface PreparedPhoto {
 
 export function createPhotoPreparer(deps: {
   createImageBitmap: (
-    file: Blob,
+    source: Blob | HTMLCanvasElement,
     options?: ImageBitmapOptions,
   ) => Promise<ImageBitmap>;
   createCanvas: (width: number, height: number) => HTMLCanvasElement;
@@ -25,7 +25,7 @@ export function createPhotoPreparer(deps: {
 async function prepareOne(
   deps: {
     createImageBitmap: (
-      file: Blob,
+      source: Blob | HTMLCanvasElement,
       options?: ImageBitmapOptions,
     ) => Promise<ImageBitmap>;
     createCanvas: (width: number, height: number) => HTMLCanvasElement;
@@ -35,8 +35,10 @@ async function prepareOne(
 ): Promise<PreparedPhoto> {
   const longEdge = resizeLongEdge(sizeChoice);
   if (longEdge === null) {
+    // WebGL ignores texture.flipY for an ImageBitmap. flipY applies EXIF,
+    // then the vertical flip a normal texture would have done on upload.
     const bitmap = await deps.createImageBitmap(file, {
-      imageOrientation: "from-image",
+      imageOrientation: "flipY",
     });
     return {
       sizeChoice,
@@ -47,37 +49,42 @@ async function prepareOne(
     };
   }
 
-  const bitmap = await deps.createImageBitmap(file, {
+  const decoded = await deps.createImageBitmap(file, {
     imageOrientation: "from-image",
     resizeQuality: "high",
     resizeWidth: longEdge,
   });
-  const canvas = deps.createCanvas(bitmap.width, bitmap.height);
-  const context = canvas.getContext("2d");
-  if (!context) {
-    bitmap.close();
-    throw new Error("Could not read that photo.");
+  try {
+    const canvas = deps.createCanvas(decoded.width, decoded.height);
+    const context = canvas.getContext("2d");
+    if (!context) {
+      throw new Error("Could not read that photo.");
+    }
+    context.drawImage(decoded, 0, 0);
+    const blob = await new Promise<Blob>((resolve, reject) => {
+      canvas.toBlob(
+        (result) => {
+          if (result) {
+            resolve(result);
+          } else {
+            reject(new Error("Could not read that photo."));
+          }
+        },
+        "image/jpeg",
+        0.85,
+      );
+    });
+    const bitmap = await deps.createImageBitmap(canvas, {
+      imageOrientation: "flipY",
+    });
+    return {
+      sizeChoice,
+      blob,
+      width: bitmap.width,
+      height: bitmap.height,
+      bitmap,
+    };
+  } finally {
+    decoded.close();
   }
-  context.drawImage(bitmap, 0, 0);
-  const blob = await new Promise<Blob>((resolve, reject) => {
-    canvas.toBlob(
-      (result) => {
-        if (result) {
-          resolve(result);
-        } else {
-          bitmap.close();
-          reject(new Error("Could not read that photo."));
-        }
-      },
-      "image/jpeg",
-      0.85,
-    );
-  });
-  return {
-    sizeChoice,
-    blob,
-    width: bitmap.width,
-    height: bitmap.height,
-    bitmap,
-  };
 }

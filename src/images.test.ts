@@ -17,12 +17,12 @@ function deferred<T>(): {
 }
 
 describe("createPhotoPreparer", () => {
-  it("decodes small with resizeWidth 1280 and imageOrientation from-image", async () => {
+  it("decodes small upright, then flips a copy for the texture", async () => {
     const file = new Blob(["small"]);
-    let options: ImageBitmapOptions | undefined;
+    const calls: Array<ImageBitmapOptions | undefined> = [];
     const prepare = createPhotoPreparer({
       createImageBitmap: async (_file, next) => {
-        options = next;
+        calls.push(next);
         return bitmap(1280, 720);
       },
       createCanvas: () =>
@@ -36,18 +36,19 @@ describe("createPhotoPreparer", () => {
 
     await prepare(file, "small");
 
-    expect(options).toEqual({
+    expect(calls[0]).toEqual({
       imageOrientation: "from-image",
       resizeQuality: "high",
       resizeWidth: 1280,
     });
+    expect(calls[1]).toEqual({ imageOrientation: "flipY" });
   });
 
   it("decodes standard with resizeWidth 2048", async () => {
-    let options: ImageBitmapOptions | undefined;
+    const calls: Array<ImageBitmapOptions | undefined> = [];
     const prepare = createPhotoPreparer({
       createImageBitmap: async (_file, next) => {
-        options = next;
+        calls.push(next);
         return bitmap(2048, 1536);
       },
       createCanvas: () =>
@@ -61,7 +62,7 @@ describe("createPhotoPreparer", () => {
 
     await prepare(new Blob(["standard"]), "standard");
 
-    expect(options?.resizeWidth).toBe(2048);
+    expect(calls[0]?.resizeWidth).toBe(2048);
   });
 
   it("keeps the original file and does not pass resizeWidth", async () => {
@@ -81,6 +82,7 @@ describe("createPhotoPreparer", () => {
 
     const prepared = await prepare(file, "original");
 
+    expect(options).toEqual({ imageOrientation: "flipY" });
     expect(options?.resizeWidth).toBeUndefined();
     expect(options?.resizeHeight).toBeUndefined();
     expect(prepared.blob).toBe(file);
@@ -90,11 +92,16 @@ describe("createPhotoPreparer", () => {
   it("returns the jpeg from the resized bitmap for standard", async () => {
     const jpeg = new Blob(["jpeg-bytes"], { type: "image/jpeg" });
     const decoded = bitmap(2048, 1000);
+    const flipped = bitmap(2048, 1000);
+    let calls = 0;
     let canvasSize: { width: number; height: number } | undefined;
     let blobType: string | undefined;
     let quality: number | undefined;
     const prepare = createPhotoPreparer({
-      createImageBitmap: async () => decoded,
+      createImageBitmap: async () => {
+        calls += 1;
+        return calls === 1 ? decoded : flipped;
+      },
       createCanvas: (width, height) => {
         canvasSize = { width, height };
         return {
@@ -120,7 +127,7 @@ describe("createPhotoPreparer", () => {
     expect(blobType).toBe("image/jpeg");
     expect(quality).toBe(0.85);
     expect(prepared.blob).toBe(jpeg);
-    expect(prepared.bitmap).toBe(decoded);
+    expect(prepared.bitmap).toBe(flipped);
     expect(prepared.width).toBe(2048);
     expect(prepared.height).toBe(1000);
     expect(prepared.sizeChoice).toBe("standard");

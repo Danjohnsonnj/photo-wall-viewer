@@ -27,7 +27,7 @@ describe("photoZ", () => {
 });
 
 describe("configurePhotoTexture", () => {
-  it("uploads an ImageBitmap without flipping it and in sRGB", () => {
+  it("leaves texture.flipY false because an ImageBitmap is flipped at creation", () => {
     const texture = { flipY: true, colorSpace: "", needsUpdate: false };
 
     configurePhotoTexture(texture);
