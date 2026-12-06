@@ -48,9 +48,35 @@
       }
 
       #overlay p,
-      #overlay button {
+      #overlay button,
+      #overlay label {
         margin: 0;
         pointer-events: auto;
+      }
+
+      #photo-file {
+        position: fixed;
+        left: -100vw;
+        top: 0;
+        width: 1px;
+        height: 1px;
+        opacity: 0;
+      }
+
+      #size-sheet:not([hidden]) {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        pointer-events: auto;
+        background: rgba(17, 17, 17, 0.88);
+        padding: 12px;
+        touch-action: manipulation;
+      }
+
+      #size-sheet label {
+        display: flex;
+        gap: 8px;
+        align-items: center;
       }
     </style>
   </head>
@@ -62,7 +88,24 @@
       <button type="button" id="ask"></button>
       <p id="hint" hidden></p>
       <button type="button" id="add" hidden></button>
+      <div id="size-sheet" hidden>
+        <label>
+          <input type="radio" name="size" value="small" />
+          <span id="size-small"></span>
+        </label>
+        <label>
+          <input type="radio" name="size" value="standard" checked />
+          <span id="size-standard"></span>
+        </label>
+        <label>
+          <input type="radio" name="size" value="original" />
+          <span id="size-original"></span>
+        </label>
+        <button type="button" id="confirm-size"></button>
+      </div>
+      <p id="photo-status" hidden></p>
     </div>
+    <input id="photo-file" type="file" accept="image/*" />
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
