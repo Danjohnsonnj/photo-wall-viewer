@@ -31,7 +31,7 @@ describe("createPhotoPreparer", () => {
           toBlob(callback: BlobCallback) {
             callback(new Blob(["jpeg"]));
           },
-        }) as HTMLCanvasElement,
+        }) as unknown as HTMLCanvasElement,
     });
 
     await prepare(file, "small");
@@ -56,7 +56,7 @@ describe("createPhotoPreparer", () => {
           toBlob(callback: BlobCallback) {
             callback(new Blob(["jpeg"]));
           },
-        }) as HTMLCanvasElement,
+        }) as unknown as HTMLCanvasElement,
     });
 
     await prepare(new Blob(["standard"]), "standard");
@@ -75,7 +75,7 @@ describe("createPhotoPreparer", () => {
       },
       createCanvas: () => {
         canvases += 1;
-        return {} as HTMLCanvasElement;
+        return {} as unknown as HTMLCanvasElement;
       },
     });
 
@@ -110,7 +110,7 @@ describe("createPhotoPreparer", () => {
             quality = blobQuality;
             callback(jpeg);
           },
-        } as HTMLCanvasElement;
+        } as unknown as HTMLCanvasElement;
       },
     });
 
@@ -178,7 +178,7 @@ describe("createPhotoPreparer", () => {
           toBlob(callback: BlobCallback) {
             callback(null);
           },
-        }) as HTMLCanvasElement,
+        }) as unknown as HTMLCanvasElement,
     });
 
     await expect(prepare(new Blob(["x"]), "small")).rejects.toThrow(
