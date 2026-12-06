@@ -1,0 +1,37 @@
+---
+type: Lesson
+title: "Photo wall viewer lessons"
+description: Curated toolkit of reusable gotchas and verify outcomes.
+status: draft
+generated: { by: "agent", at: "2026-12-06T10:47:00-05:00" }
+---
+
+# Lessons (reusable toolkit; accreted across sessions)
+
+## The 5 Dec platform note is not the spec
+
+- Context: any session that finds `photo-wall-research.md` in the old agent store, or any write-up that says the camera is fixed and live video is out of scope.
+- Lesson: build from product-brief.md and tech-brief.md. The research note’s fixed camera, multi-file pick, extra crop ratios, scale slider, and “no live camera” were replaced on 5 Dec 2026. The constraints that still apply are already in the tech brief. Do not reopen the note to add a converter, a scale slider, or a second view.
+- Evidence: goal summary approved 5 Dec 2026; gesture revision in the same day’s decisions. No script. The note was not copied into this tree.
+- Crystallize?: no
+
+## Project-site base is `/photo-wall-viewer/`
+
+- Context: Vite config and the Pages workflow for this repository.
+- Lesson: set `base` to `/photo-wall-viewer/`. The default `/` requests scripts at the domain root, and the project URL then looks blank. Publish `dist` with GitHub Actions after Pages source is GitHub Actions. Do not commit `dist`.
+- Evidence: Vite static-deploy guide fetched 6 Dec 2026. Live URL the same day was HTTP 200 and still Jekyll v3.10.0 for the README. `.gitignore` already ignores `dist/`.
+- Crystallize?: no
+
+## Switch Pages to workflow before the first app merge
+
+- Context: Phase 1 publish. The workflow runs on push to `main`, not on pull requests. A squash merge creates a new oid.
+- Lesson: `PUT` Pages `build_type=workflow` before squash-merge. Do not wait for Actions checks on the PR. Curl `gh pr view --jq .mergeCommit.oid`, not the branch sha. If that poll still shows Jekyll, do not ask for UAT.
+- Evidence: Pages `build_type` was `legacy` on 6 Dec 2026. Vite’s deploy sample and the Pages REST `build_type` values were read the same day. No deploy of the app has run.
+- Crystallize?: no
+
+## Compass math and the clear canvas are phone tests
+
+- Context: Phase 2 camera compositing and Phase 4 wall axes.
+- Lesson: code the tech brief’s video-behind-canvas path and the `ZXY` plus `(360 - webkitCompassHeading)` model, then believe the iPhone. One gamma-sign correction and one yaw-formula correction are allowed inside Phase 4. Do not treat either formula as already proven, and do not add a third formula without asking.
+- Evidence: MDN `requestPermission(true)` re-read 6 Dec 2026 (magnetometer when absolute is true). The combined Three.js order was not run on a phone. The architecture pass marked both as unverified.
+- Crystallize?: no
