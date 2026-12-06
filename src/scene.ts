@@ -111,11 +111,11 @@ function projectCameraPoint(
   viewWidth: number,
   viewHeight: number,
 ): { x: number; y: number } | null {
-  const depth = Math.abs(z);
-  if (depth < 1e-6) {
+  const forward = Math.abs(z);
+  if (forward < 1e-6) {
     return null;
   }
-  const halfHeight = depth * Math.tan(halfFovRadians);
+  const halfHeight = forward * Math.tan(halfFovRadians);
   const halfWidth = halfHeight * (viewWidth / viewHeight);
   const ndcX = x / halfWidth;
   const ndcY = y / halfHeight;

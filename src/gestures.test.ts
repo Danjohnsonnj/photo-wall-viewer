@@ -239,7 +239,7 @@ describe("bindCanvasGestures", () => {
       pointerId: 1,
       clientX: 100,
       clientY: 50,
-    } as Event);
+    } as unknown as Event);
     expect(scheduled[0]?.ms).toBe(280);
 
     listeners.get("touchend")?.fn({} as Event);

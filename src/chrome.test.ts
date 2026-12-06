@@ -2,15 +2,19 @@ import { describe, expect, it } from "vitest";
 import {
   addLabel,
   bindChrome,
+  bindSetWall,
   bindSizeSheet,
+  bindTouchMark,
   confirmLabel,
   hintText,
   hintVisible,
   originalLabel,
   readFailureText,
   readingText,
+  setWallLabel,
   smallLabel,
   standardLabel,
+  wallSetText,
 } from "./chrome";
 
 describe("hintText", () => {
@@ -152,3 +156,55 @@ describe("readFailureText", () => {
     expect(readFailureText).toBe("That photo could not be read.");
   });
 });
+
+describe("setWallLabel", () => {
+  it("labels the control Set wall", () => {
+    expect(setWallLabel).toBe("Set wall");
+  });
+});
+
+describe("wallSetText", () => {
+  it("confirms with the sentence Wall set.", () => {
+    expect(wallSetText).toBe("Wall set.");
+  });
+});
+
+describe("bindSetWall", () => {
+  it("hides the control until the camera is granted and then shows the confirmation", () => {
+    const button = { type: "", textContent: "", hidden: false };
+    const status = { textContent: "old", hidden: false };
+    const controls = bindSetWall(
+      button as HTMLButtonElement,
+      status as HTMLElement,
+    );
+
+    expect(button.type).toBe("button");
+    expect(button.textContent).toBe("Set wall");
+    expect(button.hidden).toBe(true);
+    expect(status.hidden).toBe(true);
+    expect(status.textContent).toBe("");
+
+    controls.setVisible(true);
+    controls.showConfirmed();
+
+    expect(button.hidden).toBe(false);
+    expect(status.hidden).toBe(false);
+    expect(status.textContent).toBe("Wall set.");
+  });
+});
+
+describe("bindTouchMark", () => {
+  it("places a mark at the finger and hides it when the touch ends", () => {
+    const mark = { hidden: false, style: { left: "", top: "" } };
+    const touch = bindTouchMark(mark as HTMLElement);
+
+    touch.show(12, 34);
+    expect(mark.hidden).toBe(false);
+    expect(mark.style.left).toBe("12px");
+    expect(mark.style.top).toBe("34px");
+
+    touch.hide();
+    expect(mark.hidden).toBe(true);
+  });
+});
+

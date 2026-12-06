@@ -41,9 +41,11 @@ export function fingerToLocal(
   const ndcY = -((clientY / height) * 2 - 1);
   const halfHeight = holdDistanceM * Math.tan(halfFovRadians);
   const halfWidth = halfHeight * (width / height);
+  const localX = ndcX * halfWidth;
+  const localY = ndcY * halfHeight;
   return {
-    x: ndcX * halfWidth || 0,
-    y: ndcY * halfHeight || 0,
+    x: localX === 0 ? 0 : localX,
+    y: localY === 0 ? 0 : localY,
     z: -holdDistanceM,
   };
 }
@@ -241,7 +243,11 @@ export function bindCanvasGestures(
       timer = null;
       session.advance(clock.now());
     }, holdDelayMs);
-    target.setPointerCapture?.(pointer.pointerId);
+    try {
+      target.setPointerCapture?.(pointer.pointerId);
+    } catch {
+      // The pointer can end before capture is requested.
+    }
   };
 
   const onPointerMove = (event: Event): void => {
@@ -265,7 +271,11 @@ export function bindCanvasGestures(
     } else {
       session.pointerUp(clock.now());
     }
-    target.releasePointerCapture?.(pointer.pointerId);
+    try {
+      target.releasePointerCapture?.(pointer.pointerId);
+    } catch {
+      // Capture may already have been released.
+    }
   };
 
   const onPointerUp = (event: Event): void => {

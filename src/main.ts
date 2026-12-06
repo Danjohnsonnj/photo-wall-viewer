@@ -1,10 +1,13 @@
 import {
   bindChrome,
+  bindSetWall,
   bindSizeSheet,
+  bindTouchMark,
   hintVisible,
   readFailureText,
   readingText,
 } from "./chrome";
+import { bindCanvasGestures, createGestureSession } from "./gestures";
 import { createPhotoPreparer, type SizeChoice } from "./images";
 import {
   askButtonLabel,
@@ -22,6 +25,13 @@ import {
   stopStream,
   tapAsk,
 } from "./live-camera";
+import {
+  orientationQuaternion,
+  readingFromOrientationEvent,
+  requestCompass,
+  type CompassSource,
+} from "./orientation";
+import { confirmPose, type OrientationReading } from "./pose";
 import { startScene, type SceneHandle } from "./scene";
 
 const videoQuery = document.querySelector("video");
@@ -59,6 +69,24 @@ if (!(addQuery instanceof HTMLButtonElement)) {
   throw new Error("Missing add button");
 }
 const addButton = addQuery;
+
+const setWallQuery = document.querySelector("#set-wall");
+if (!(setWallQuery instanceof HTMLButtonElement)) {
+  throw new Error("Missing set wall button");
+}
+const setWallButton = setWallQuery;
+
+const wallStatusQuery = document.querySelector("#wall-status");
+if (!(wallStatusQuery instanceof HTMLElement)) {
+  throw new Error("Missing wall status");
+}
+const wallStatus = wallStatusQuery;
+
+const touchMarkQuery = document.querySelector("#touch-mark");
+if (!(touchMarkQuery instanceof HTMLElement)) {
+  throw new Error("Missing touch mark");
+}
+const touchMarkElement = touchMarkQuery;
 
 const fileQuery = document.querySelector("#photo-file");
 if (!(fileQuery instanceof HTMLInputElement)) {
@@ -133,9 +161,14 @@ let busyReads = 0;
 let unreadFailure = false;
 
 const setChrome = bindChrome(addButton, hint);
+const setWall = bindSetWall(setWallButton, wallStatus);
+const touchMark = bindTouchMark(touchMarkElement);
 let flow = initialFlow();
 let sceneStarted = false;
 let sceneHandle: SceneHandle | null = null;
+let wallConfirmed = false;
+let awaitingWall = false;
+let orientationListening = false;
 
 function showPictureFailure(): void {
   message.hidden = false;
@@ -146,6 +179,7 @@ function syncChrome(): void {
   const granted = flow.status === "granted";
   setChrome.setAddVisible(granted);
   setChrome.setHintVisible(granted && hintVisible(stored.length));
+  setWall.setVisible(granted);
 }
 
 function render(): void {
@@ -270,6 +304,58 @@ async function restoreStored(): Promise<void> {
   }
 }
 
+function compassSource(): CompassSource | undefined {
+  if (typeof DeviceOrientationEvent === "undefined") {
+    return undefined;
+  }
+  return DeviceOrientationEvent as unknown as CompassSource;
+}
+
+function applyOrientation(reading: OrientationReading): void {
+  if (!sceneHandle) {
+    return;
+  }
+  if (awaitingWall) {
+    awaitingWall = false;
+    wallConfirmed = true;
+    const pose = confirmPose(reading);
+    sceneHandle.confirmWall({
+      x: pose.qConfirm[0],
+      y: pose.qConfirm[1],
+      z: pose.qConfirm[2],
+      w: pose.qConfirm[3],
+    });
+    setWall.showConfirmed();
+    return;
+  }
+  if (wallConfirmed) {
+    sceneHandle.setCameraQuaternion(orientationQuaternion(reading));
+  }
+}
+
+function ensureOrientationListener(): void {
+  if (orientationListening) {
+    return;
+  }
+  orientationListening = true;
+  window.addEventListener("deviceorientation", (event) => {
+    applyOrientation(readingFromOrientationEvent(event));
+  });
+}
+
+async function confirmWallFromTap(): Promise<void> {
+  if (flow.status !== "granted" || !sceneHandle) {
+    return;
+  }
+  try {
+    await requestCompass(compassSource());
+  } catch {
+    return;
+  }
+  awaitingWall = true;
+  ensureOrientationListener();
+}
+
 function beginScene(): void {
   if (sceneStarted) {
     return;
@@ -285,11 +371,49 @@ function beginScene(): void {
   }
 }
 
+const gestures = createGestureSession(
+  () => {
+    if (!sceneHandle) {
+      return [];
+    }
+    return sceneHandle.projectPhotos(window.innerWidth, window.innerHeight);
+  },
+  () => ({ width: window.innerWidth, height: window.innerHeight }),
+  {
+    onHold(id, local) {
+      sceneHandle?.holdPhoto(id, local.x, local.y);
+    },
+    onMove(local) {
+      sceneHandle?.moveHeldPhoto(local.x, local.y);
+    },
+    onRelease() {
+      sceneHandle?.releaseHeldPhoto();
+    },
+    onMark(x, y, visible) {
+      if (visible) {
+        touchMark.show(x, y);
+      } else {
+        touchMark.hide();
+      }
+    },
+  },
+);
+
+bindCanvasGestures(canvas, gestures, {
+  now: () => performance.now(),
+  schedule: (callback, delayMs) => window.setTimeout(callback, delayMs),
+  cancel: (id) => window.clearTimeout(id),
+});
+
 addButton.addEventListener("click", () => {
   if (flow.status !== "granted" || !sizeSheet.hidden) {
     return;
   }
   fileInput.click();
+});
+
+setWallButton.addEventListener("click", () => {
+  void confirmWallFromTap();
 });
 
 fileInput.addEventListener("change", () => {

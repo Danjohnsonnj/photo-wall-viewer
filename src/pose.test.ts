@@ -39,7 +39,7 @@ describe("matchesPlane", () => {
   it("does not match when beta increases by 30 degrees", () => {
     const pose = confirmPose(fixture);
 
-    expect(matchesPlane(pose, { ...fixture, beta: fixture.beta + 30 })).toBe(
+    expect(matchesPlane(pose, { ...fixture, beta: 10 + 30 })).toBe(
       false,
     );
   });

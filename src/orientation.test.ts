@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { orientationQuaternion, requestCompass } from "./orientation";
+import {
+  orientationQuaternion,
+  readingFromOrientationEvent,
+  requestCompass,
+} from "./orientation";
 
 describe("requestCompass", () => {
   it("calls requestPermission with true when it exists", async () => {
@@ -36,6 +40,26 @@ describe("requestCompass", () => {
   it("resolves without calling when requestPermission does not exist", async () => {
     await expect(requestCompass({})).resolves.toBeUndefined();
     await expect(requestCompass(undefined)).resolves.toBeUndefined();
+  });
+});
+
+describe("readingFromOrientationEvent", () => {
+  it("keeps a numeric compass heading and drops a missing one", () => {
+    expect(
+      readingFromOrientationEvent({
+        alpha: 1,
+        beta: 2,
+        gamma: 3,
+        webkitCompassHeading: 40,
+      }).webkitCompassHeading,
+    ).toBe(40);
+    expect(
+      readingFromOrientationEvent({
+        alpha: null,
+        beta: null,
+        gamma: null,
+      }).webkitCompassHeading,
+    ).toBeNull();
   });
 });
 

@@ -27,3 +27,18 @@ export function orientationQuaternion(
 ): DeviceQuaternion {
   return deviceQuaternion(reading);
 }
+
+export function readingFromOrientationEvent(event: {
+  alpha: number | null;
+  beta: number | null;
+  gamma: number | null;
+  webkitCompassHeading?: number | null;
+}): OrientationReading {
+  const heading = event.webkitCompassHeading;
+  return {
+    alpha: event.alpha,
+    beta: event.beta,
+    gamma: event.gamma,
+    webkitCompassHeading: typeof heading === "number" ? heading : null,
+  };
+}
