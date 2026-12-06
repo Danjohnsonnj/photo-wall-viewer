@@ -169,6 +169,53 @@ describe("createPhotoPreparer", () => {
     );
   });
 
+  it("closes the bitmap when the canvas has no 2d context", async () => {
+    let closed = false;
+    const prepare = createPhotoPreparer({
+      createImageBitmap: async () => {
+        const image = bitmap(8, 8);
+        image.close = () => {
+          closed = true;
+        };
+        return image;
+      },
+      createCanvas: () =>
+        ({
+          getContext: () => null,
+        }) as unknown as HTMLCanvasElement,
+    });
+
+    await expect(prepare(new Blob(["x"]), "small")).rejects.toThrow(
+      "Could not read that photo.",
+    );
+    expect(closed).toBe(true);
+  });
+
+  it("closes the bitmap when toBlob fails", async () => {
+    let closed = false;
+    const prepare = createPhotoPreparer({
+      createImageBitmap: async () => {
+        const image = bitmap(8, 8);
+        image.close = () => {
+          closed = true;
+        };
+        return image;
+      },
+      createCanvas: () =>
+        ({
+          getContext: () => ({ drawImage() {} }),
+          toBlob(callback: BlobCallback) {
+            callback(null);
+          },
+        }) as unknown as HTMLCanvasElement,
+    });
+
+    await expect(prepare(new Blob(["x"]), "small")).rejects.toThrow(
+      "Could not read that photo.",
+    );
+    expect(closed).toBe(true);
+  });
+
   it("rejects when toBlob fails", async () => {
     const prepare = createPhotoPreparer({
       createImageBitmap: async () => bitmap(8, 8),

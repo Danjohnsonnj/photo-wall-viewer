@@ -246,7 +246,6 @@ async function placePhoto(
       });
     }
     syncChrome();
-    prepared.bitmap.close();
     return true;
   } catch {
     showReadFailure();
