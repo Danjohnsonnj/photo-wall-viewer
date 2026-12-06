@@ -29,6 +29,13 @@ generated: { by: "agent", at: "2026-12-06T10:47:00-05:00" }
 - Evidence: Pages `build_type` was `legacy` on 6 Dec 2026, then `workflow` before the Phase 1 merge. `gh pr view --jq` failed until `--json mergeCommit` was added. Deploy run for `73418cb` succeeded, and Daniel passed the Phase 1 phone check the same day.
 - Crystallize?: no
 
+## ImageBitmap textures flip at creation
+
+- Context: placing a camera-roll photo on the transparent canvas.
+- Lesson: pass `imageOrientation: "flipY"` when creating the bitmap that becomes the texture. WebGL ignores `texture.flipY` for an ImageBitmap, so `from-image` alone draws every photo upside down. Keep the stored JPEG upright by drawing it before that flip.
+- Evidence: Three.js ImageBitmapLoader docs and WebGL’s ignored `UNPACK_FLIP_Y_WEBGL` for ImageBitmap, checked 6 Dec 2026. Daniel saw every photo upside down at `7246c3a`.
+- Crystallize?: no
+
 ## Compass math is still a phone test
 
 - Context: Phase 4 wall axes. The Phase 2 clear-canvas path already ran on Daniel’s iPhone.

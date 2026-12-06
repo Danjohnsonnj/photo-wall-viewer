@@ -10,17 +10,17 @@ generated: { by: "agent", at: "2026-12-06T10:47:00-05:00" }
 
 **Goal:** Public GitHub Pages site for portrait mobile Safari. The live camera is the view. Photos sit on an invisible wall and never leave the phone.
 
-**Current phase:** Phase 3 - One sized photo - awaiting phone check
-**Next action:** Do not recreate the photo files. If the latest deploy.yml run did not succeed, stop and do not ask for UAT. Poll the live URL until the body contains that run's headSha. When it matches, ask Daniel to run the Phase 3 UAT and stop. Do not start Phase 4.
+**Current phase:** Phase 4 - Wall, hold, and drop - not started
+**Next action:** Implement Phase 4 only and stop at its human gate.
 
 **Hard invariants:** Photos never leave the phone. v1 is portrait only, one view, no Siri or voice, no LiDAR, and no paid tracker.
 
 **Required reading (this phase):**
 
-- docs/plans/photo-wall-viewer/lessons.md - project-site base path; the clear canvas worked, compass math is still a phone test
-- docs/plans/photo-wall-viewer/phases.md - Phase 3 scope, tests, and UAT
-- docs/plans/photo-wall-viewer/tech-brief.md - image pipeline, photo size, and who may import three
-- docs/plans/photo-wall-viewer/product-brief.md - Add a photo, and the hint that leaves
+- docs/plans/photo-wall-viewer/lessons.md - bitmap flip, and compass math is still a phone test
+- docs/plans/photo-wall-viewer/phases.md - Phase 4 scope, tests, and UAT
+- docs/plans/photo-wall-viewer/tech-brief.md - invisible plane, hold, and who may import three
+- docs/plans/photo-wall-viewer/product-brief.md - Set the wall, and move by holding
 - docs/plans/photo-wall-viewer/process.md - read before committing; one PR per phase
 
 **Index (load on demand):**

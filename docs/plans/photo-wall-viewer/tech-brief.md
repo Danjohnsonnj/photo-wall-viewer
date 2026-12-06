@@ -14,7 +14,7 @@ Parent re-checked the repo, the live URL, the Vite Pages guide, and the MDN `req
 
 Re-checked after the Phase 2 phone check on 6 Dec 2026.
 
-- The locked requirements are this plan tree. Phase 2 is the published live camera. Phase 3 has not started. Add does not open the camera roll yet.
+- The locked requirements are this plan tree. Phase 3 placed sized photos in front of the camera. They rendered upside down until the texture bitmap used `imageOrientation: "flipY"`. Phase 4 has not started.
 - `README.md` stays the repository front page and is not copied into `dist`.
 - `.gitignore` ignores `dist/` and `node_modules/`. The app is Vite, TypeScript, Vitest, and `three`. Only `src/scene.ts` imports `three`.
 - Public repo: https://github.com/Danjohnsonnj/photo-wall-viewer
@@ -162,11 +162,11 @@ Thumbnail: render-target JPEG, long edge 480, quality 0.8, taken inside the save
 
 No `capture`. No `multiple`. Clear `value` after `change`.
 
-Small and Standard: `createImageBitmap(file, { imageOrientation: 'from-image', resizeQuality: 'high', resizeWidth })` with 1280 or 2048, one file at a time, then `canvas.toBlob(..., 'image/jpeg', 0.85)`. Upload, then `bitmap.close()`.
+Small and Standard: `createImageBitmap(file, { imageOrientation: 'from-image', resizeQuality: 'high', resizeWidth })` with 1280 or 2048, one file at a time, then `canvas.toBlob(..., 'image/jpeg', 0.85)`. The bitmap uploaded to the texture is a second `createImageBitmap` of that canvas with `imageOrientation: 'flipY'`. WebGL ignores `texture.flipY` on an ImageBitmap, and `from-image` alone draws the photo upside down. The stored JPEG stays upright. Upload, then `bitmap.close()`.
 
 Crop is a second `createImageBitmap` on the oriented bitmap, center rectangle only. Never pass the crop rectangle and `imageOrientation` on the same call against the file.
 
-Original stores the file blob unchanged. No resize and no JPEG pass. Decode at full pixels when making the texture, then `bitmap.close()`. Restoring a save decodes one photo after another, never with `Promise.all`.
+Original stores the file blob unchanged. No resize and no JPEG pass. Decode at full pixels with `imageOrientation: 'flipY'` when making the texture, then `bitmap.close()`. Restoring a save decodes one photo after another, never with `Promise.all`.
 
 If `createImageBitmap` rejects, say that photo could not be read. No WASM decoder. If WebGL cannot be created, say so on this screen. No flat-image fallback view.
 

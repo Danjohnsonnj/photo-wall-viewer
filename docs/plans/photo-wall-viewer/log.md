@@ -1,5 +1,12 @@
 # Effort log
 
+## 2026-12-06 - Session: Phase 3 passed, photos were upside down
+
+- Happened: Daniel saw photos render in front of the camera and said the rest of the size flow was fine. Every photo was upside down. The texture bitmap now uses `imageOrientation: "flipY"`. The stored JPEG is still drawn upright.
+- Verified: `npm test` and `npx tsc --noEmit` after the fix. The phone has not rechecked the new orientation yet.
+- Learned: WebGL ignores `texture.flipY` when the image is an ImageBitmap. `from-image` keeps EXIF but does not flip for the GPU.
+- Overwrote: HANDOFF now says implement Phase 4 only. The image pipeline in the tech brief names the flip.
+
 ## 2026-12-06 - Session: Phase 2 passed
 
 - Happened: Published the live camera. Daniel confirmed the camera is on, Add is visible and does nothing, and the hint text is right. He waived the deny-permission steps. Add opening the camera roll waits for Phase 3.

@@ -12,7 +12,7 @@ Approved by Daniel on 5 Dec 2026. Reformatted here on 6 Dec 2026 from the goal s
 
 ## Background
 
-There is a public GitHub Pages site. The live camera is on, with an Add button that does not open the camera roll yet. The person uses an iPhone in portrait Safari. Photos come from the camera roll. Nothing is uploaded.
+There is a public GitHub Pages site. The live camera is on, and one camera-roll photo can be placed in front of it. Hold and the wall are not in yet. The person uses an iPhone in portrait Safari. Photos come from the camera roll. Nothing is uploaded.
 
 ## Goal
 

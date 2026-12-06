@@ -67,6 +67,8 @@ Done on 6 Dec 2026 at `6e30141`. Daniel confirmed the live camera, the visible A
 
 ## Phase 3 - One sized photo
 
+Done on 6 Dec 2026 at `7246c3a`, then corrected. Daniel saw each photo render, with the size sheet and the hint behaving as specified. Every photo was upside down until the texture bitmap used `imageOrientation: "flipY"`.
+
 - Objective: one camera-roll photo appears in front of the camera at the chosen size, and the hint leaves.
 - In scope: the photo mesh inside `scene.ts`. Add `sizes.ts`, `decode-queue.ts`, and `images.ts` as the module table describes. `images.ts` must not import `three`. Do not install `three` again. One file, the size sheet (Small 1280, Standard 2048 preselected, Original), series decode. The size choice is kept in memory for a later save. Add is no longer inert.
 - Out of scope: hold, pinch, wall, crop, delete, save, and the standing exclusions.
