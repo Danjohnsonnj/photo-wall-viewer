@@ -29,9 +29,9 @@ generated: { by: "agent", at: "2026-12-06T10:47:00-05:00" }
 - Evidence: Pages `build_type` was `legacy` on 6 Dec 2026, then `workflow` before the Phase 1 merge. `gh pr view --jq` failed until `--json mergeCommit` was added. Deploy run for `73418cb` succeeded, and Daniel passed the Phase 1 phone check the same day.
 - Crystallize?: no
 
-## Compass math and the clear canvas are phone tests
+## Compass math is still a phone test
 
-- Context: Phase 2 camera compositing and Phase 4 wall axes.
-- Lesson: code the tech brief’s video-behind-canvas path and the `ZXY` plus `(360 - webkitCompassHeading)` model, then believe the iPhone. One gamma-sign correction and one yaw-formula correction are allowed inside Phase 4. Do not treat either formula as already proven, and do not add a third formula without asking.
-- Evidence: MDN `requestPermission(true)` re-read 6 Dec 2026 (magnetometer when absolute is true). The combined Three.js order was not run on a phone. The architecture pass marked both as unverified.
+- Context: Phase 4 wall axes. The Phase 2 clear-canvas path already ran on Daniel’s iPhone.
+- Lesson: keep the video behind the transparent canvas. Do not switch to the VideoTexture fallback unless a later phone check shows a black canvas with no video. Code the `ZXY` plus `(360 - webkitCompassHeading)` model, then believe the iPhone. One gamma-sign correction and one yaw-formula correction are allowed inside Phase 4. Do not add a third formula without asking.
+- Evidence: On 6 Dec 2026 the live camera stayed visible through the canvas at `6e30141`, with Add and the hint. Compass math has not been run on a phone. MDN `requestPermission(true)` was re-read the same day.
 - Crystallize?: no

@@ -12,13 +12,13 @@ Parent re-checked the repo, the live URL, the Vite Pages guide, and the MDN `req
 
 ## Current architecture (verified)
 
-Re-checked after Phase 1 UAT on 6 Dec 2026.
+Re-checked after the Phase 2 phone check on 6 Dec 2026.
 
-- The locked requirements are this plan tree. Phase 1 is the published Vite shell. Phase 2 has not started.
+- The locked requirements are this plan tree. Phase 2 is the published live camera. Phase 3 has not started. Add does not open the camera roll yet.
 - `README.md` stays the repository front page and is not copied into `dist`.
-- `.gitignore` ignores `dist/` and `node_modules/`. The app is Vite, TypeScript, and Vitest. `three` is not installed yet.
+- `.gitignore` ignores `dist/` and `node_modules/`. The app is Vite, TypeScript, Vitest, and `three`. Only `src/scene.ts` imports `three`.
 - Public repo: https://github.com/Danjohnsonnj/photo-wall-viewer
-- GitHub Pages source is GitHub Actions. https://danjohnsonnj.github.io/photo-wall-viewer/ served the Vite shell at `73418cb`. Daniel passed the Phase 1 portrait Safari check.
+- GitHub Pages source is GitHub Actions. https://danjohnsonnj.github.io/photo-wall-viewer/ served the live camera at `6e30141`. Daniel saw the camera, Add, and the hint. He waived the deny steps. The transparent canvas did not hide the video.
 
 ## Locked technical choices
 
@@ -176,7 +176,7 @@ On context loss, and on every page load, rebuild textures from the stored blobs.
 
 - Compass drift will move the plane.
 - Original size on a large iPhone photo can reload the tab. Phase 3 treats that reload as a pass.
-- A transparent canvas over a camera `<video>` on current iOS is not proven. Phase 2 is the test.
+- A transparent canvas over the camera video worked on Daniel’s iPhone on 6 Dec 2026. Use the VideoTexture fallback only if a later check shows a black canvas with no video.
 - The heading formula plus `ZXY` is not proven. Phase 4 is the test.
 - Whether `accept="image/*"` returns HEIC bytes or a JPEG on today’s iOS is not proven. `file.type` is untrustworthy until a device shows the bytes. Safari 17 can decode HEIC either way.
 - Private-mode IndexedDB behavior was not re-read on a WebKit policy page. Treat a failed write as above.

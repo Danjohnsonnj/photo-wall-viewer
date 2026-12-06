@@ -1,5 +1,12 @@
 # Effort log
 
+## 2026-12-06 - Session: Phase 2 passed
+
+- Happened: Published the live camera. Daniel confirmed the camera is on, Add is visible and does nothing, and the hint text is right. He waived the deny-permission steps. Add opening the camera roll waits for Phase 3.
+- Verified: https://danjohnsonnj.github.io/photo-wall-viewer/ served build `6e30141`. The deploy run succeeded. A desktop load showed the explanation and did not open the camera until the button.
+- Learned: the transparent canvas did not hide the camera on this iPhone, so the VideoTexture fallback was not used. Compass math is still unproven.
+- Overwrote: HANDOFF now says implement Phase 3 only. Phase 2 in phases.md is done, with the deny steps waived.
+
 ## 2026-12-06 - Session: Phase 1 passed
 
 - Happened: Published the Vite shell and Daniel passed the portrait Safari check. The page is dark, the words are Photo wall, they sit clear of the notch and the home indicator, and the page does not scroll sideways.

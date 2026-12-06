@@ -50,6 +50,8 @@ Build steps:
 
 ## Phase 2 - Live camera and denial
 
+Done on 6 Dec 2026 at `6e30141`. Daniel confirmed the live camera, the visible Add button, and the hint. Add did nothing, which is this phase. He waived the deny steps below. The VideoTexture fallback was not needed.
+
 - Objective: the screen is the live camera, with one Add button and the hint. Denial explains, retries once from a tap, then points to Settings.
 - In scope: install `three`. Add `scene.ts`, `pixel-ratio.ts`, `permission.ts`, and `live-camera.ts` as the tech-brief module table describes. `scene.ts` is the only `three` import. Add is visible and inert. Hint text is “add a photo, then hold it to move.” The hint stays, because no photo exists yet. If UAT step 3 is a black canvas, apply the VideoTexture fallback, redeploy, poll, and repeat step 3 once. Daniel still runs steps 4 and 5.
 - Out of scope: a working photo, the wall, motion, and the standing exclusions.
