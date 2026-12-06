@@ -1,6 +1,8 @@
 import { createDecodeQueue } from "./decode-queue";
 import { resizeLongEdge, type SizeChoice } from "./sizes";
 
+export type { SizeChoice };
+
 export interface PreparedPhoto {
   sizeChoice: SizeChoice;
   blob: Blob;

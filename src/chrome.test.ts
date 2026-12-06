@@ -2,10 +2,13 @@ import { describe, expect, it } from "vitest";
 import {
   addLabel,
   bindChrome,
+  bindSizeSheet,
   confirmLabel,
   hintText,
   hintVisible,
   originalLabel,
+  readFailureText,
+  readingText,
   smallLabel,
   standardLabel,
 } from "./chrome";
@@ -111,5 +114,41 @@ describe("size sheet labels", () => {
 
   it("labels confirm as Add this photo", () => {
     expect(confirmLabel).toBe("Add this photo");
+  });
+});
+
+describe("bindSizeSheet", () => {
+  it("writes Small, Standard, Original, and the confirm label", () => {
+    const small = { textContent: "" };
+    const standard = { textContent: "" };
+    const original = { textContent: "" };
+    const confirm = { type: "", textContent: "" };
+
+    bindSizeSheet(
+      {
+        small: small as HTMLElement,
+        standard: standard as HTMLElement,
+        original: original as HTMLElement,
+      },
+      confirm as HTMLButtonElement,
+    );
+
+    expect(small.textContent).toBe("Small");
+    expect(standard.textContent).toBe("Standard");
+    expect(original.textContent).toBe("Original");
+    expect(confirm.type).toBe("button");
+    expect(confirm.textContent).toBe("Add this photo");
+  });
+});
+
+describe("readingText", () => {
+  it("says the photo is being read", () => {
+    expect(readingText).toBe("Reading that photo.");
+  });
+});
+
+describe("readFailureText", () => {
+  it("says the photo could not be read", () => {
+    expect(readFailureText).toBe("That photo could not be read.");
   });
 });
