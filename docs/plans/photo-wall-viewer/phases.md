@@ -26,7 +26,7 @@ Done.
 
 ## Phase 1 - Publish the Vite page
 
-Not started. These build steps are the locked procedure. The module table in the tech brief is the v1 end state. This phase does not add canvas, video, a file input, or `three`.
+Done on 6 Dec 2026. Daniel passed the UAT below on the live URL at `73418cb`. These build steps are the record. Do not repeat them. The module table in the tech brief is the v1 end state. This phase did not add canvas, video, a file input, or `three`.
 
 - Objective: the existing Pages URL serves a Vite + TypeScript page instead of the Jekyll README.
 - Depends on: Phase 0.
@@ -41,7 +41,7 @@ Build steps:
 5. `.github/workflows/deploy.yml` copies permissions, concurrency, the `main` push and `workflow_dispatch` triggers, and the five pinned action SHAs from the tech brief Pages section. Upload `path: './dist'`. No Vite `base` key in this file. No `.nojekyll`. Do not commit `dist/`. Verify: the file has no `base:` key and contains those SHAs and `path: './dist'`.
 6. In that commit, set HANDOFF current phase to `Phase 1 - Publish the Vite page - awaiting publish check` and next action to: `Do not recreate the Vite files. If Pages build_type is not workflow, PUT build_type=workflow; on 401, 403, or 404 stop and tell Daniel to set Settings → Pages → Source → GitHub Actions. Then take the latest deploy.yml run. If its conclusion is not success, stop and do not ask for UAT. If it succeeded, poll the live URL until the body contains that run's headSha and does not contain Jekyll. On timeout stop and do not ask for UAT. When the poll matches, ask Daniel to run the Phase 1 UAT and stop.` Read process.md. Open a PR. Do not merge in this step. Verify: `npm test` and `npm run build` were green before the commit, and `git status` is clean.
 7. Before merge: `gh api --method PUT /repos/Danjohnsonnj/photo-wall-viewer/pages -f build_type=workflow`. Verify: `gh api /repos/Danjohnsonnj/photo-wall-viewer/pages --jq .build_type` prints `workflow`. On 401, 403, or 404, do not merge. Stop and tell Daniel to set Settings → Pages → Source → GitHub Actions.
-8. Squash-merge. Do not wait for Actions on the PR. This workflow does not run on pull requests. Verify: `gh pr view --jq .mergeCommit.oid` is the oid on `main`.
+8. Squash-merge. Do not wait for Actions on the PR. This workflow does not run on pull requests. Verify: `gh pr view --json mergeCommit --jq .mergeCommit.oid` is the oid on `main`.
 9. Poll `curl -fsS https://danjohnsonnj.github.io/photo-wall-viewer/` every 10 seconds for up to 5 minutes. Verify: the body contains `name="photo-wall-build"`, contains that merge oid, and does not contain `Jekyll`. On timeout, `gh run list --workflow=deploy.yml --limit 1` and stop. Do not send Daniel to the README.
 10. Stop. Tell Daniel to run the UAT below. Do not mark the phase passed. Do not start Phase 2. Do not edit HANDOFF again until he confirms that UAT.
 

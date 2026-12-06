@@ -25,8 +25,8 @@ generated: { by: "agent", at: "2026-12-06T10:47:00-05:00" }
 ## Switch Pages to workflow before the first app merge
 
 - Context: Phase 1 publish. The workflow runs on push to `main`, not on pull requests. A squash merge creates a new oid.
-- Lesson: `PUT` Pages `build_type=workflow` before squash-merge. Do not wait for Actions checks on the PR. Curl `gh pr view --jq .mergeCommit.oid`, not the branch sha. If that poll still shows Jekyll, do not ask for UAT.
-- Evidence: Pages `build_type` was `legacy` on 6 Dec 2026. Vite’s deploy sample and the Pages REST `build_type` values were read the same day. No deploy of the app has run.
+- Lesson: `PUT` Pages `build_type=workflow` before the first squash-merge. Later phases leave it on `workflow`. Do not wait for Actions checks on the PR. Read the merge oid with `gh pr view --json mergeCommit --jq .mergeCommit.oid`, not the branch sha and not `gh pr view --jq` alone. Poll that oid on the live URL before asking for UAT.
+- Evidence: Pages `build_type` was `legacy` on 6 Dec 2026, then `workflow` before the Phase 1 merge. `gh pr view --jq` failed until `--json mergeCommit` was added. Deploy run for `73418cb` succeeded, and Daniel passed the Phase 1 phone check the same day.
 - Crystallize?: no
 
 ## Compass math and the clear canvas are phone tests

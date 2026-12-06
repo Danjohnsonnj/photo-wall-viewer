@@ -1,5 +1,12 @@
 # Effort log
 
+## 2026-12-06 - Session: Phase 1 passed
+
+- Happened: Published the Vite shell and Daniel passed the portrait Safari check. The page is dark, the words are Photo wall, they sit clear of the notch and the home indicator, and the page does not scroll sideways.
+- Verified: https://danjohnsonnj.github.io/photo-wall-viewer/ served build `73418cb`. The deploy run succeeded. Pages `build_type` is `workflow`.
+- Learned: current `gh` rejects `gh pr view --jq` unless `--json` is set. The merge oid command is `gh pr view --json mergeCommit --jq .mergeCommit.oid`. A transparent canvas over the camera video is still a phone test.
+- Overwrote: HANDOFF now says implement Phase 2 only. Phase 1 in phases.md is done. The tech brief’s “app is not built” section now describes the Vite shell.
+
 ## 2026-12-06 - Session: lock the plan in the repo
 
 - Happened: Folded the reviewed build procedure into phases.md, the module callers into the tech brief, and the Phase 1 next action into HANDOFF. The Cursor plan file stays outside the repo.

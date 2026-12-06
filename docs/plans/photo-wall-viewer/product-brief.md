@@ -12,7 +12,7 @@ Approved by Daniel on 5 Dec 2026. Reformatted here on 6 Dec 2026 from the goal s
 
 ## Background
 
-There is a public GitHub Pages site and an empty app. The published page is the README. The person uses an iPhone in portrait Safari. Photos come from the camera roll. Nothing is uploaded.
+There is a public GitHub Pages site. Phase 1 published a Vite shell: a dark page that says Photo wall. The camera is not on yet. The person uses an iPhone in portrait Safari. Photos come from the camera roll. Nothing is uploaded.
 
 ## Goal
 

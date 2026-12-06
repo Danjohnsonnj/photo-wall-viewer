@@ -12,13 +12,13 @@ Parent re-checked the repo, the live URL, the Vite Pages guide, and the MDN `req
 
 ## Current architecture (verified)
 
-Checked in the repo and against the live URL on 6 Dec 2026. The app is not built.
+Re-checked after Phase 1 UAT on 6 Dec 2026.
 
-- The locked requirements are this plan tree. The app is not built.
-- README is still the one-line product sentence (`README.md`).
-- `.gitignore` already ignores `dist/` and `node_modules/`. There is no `package.json`, no `src/`, and no `.github` workflow.
+- The locked requirements are this plan tree. Phase 1 is the published Vite shell. Phase 2 has not started.
+- `README.md` stays the repository front page and is not copied into `dist`.
+- `.gitignore` ignores `dist/` and `node_modules/`. The app is Vite, TypeScript, and Vitest. `three` is not installed yet.
 - Public repo: https://github.com/Danjohnsonnj/photo-wall-viewer
-- GitHub Pages: https://danjohnsonnj.github.io/photo-wall-viewer/ returned HTTP 200. The body is Jekyll v3.10.0 rendering the README. The stylesheet URL contains `f0af8a5`.
+- GitHub Pages source is GitHub Actions. https://danjohnsonnj.github.io/photo-wall-viewer/ served the Vite shell at `73418cb`. Daniel passed the Phase 1 portrait Safari check.
 
 ## Locked technical choices
 
@@ -37,7 +37,7 @@ Vite `base` is `/photo-wall-viewer/`. The default `/` would request scripts at t
 
 Publish with GitHub Actions, not a committed `dist` and not a `gh-pages` branch. `README.md` stays the repository front page and is not copied into `dist`.
 
-One-time human step: Settings → Pages → Source → GitHub Actions.
+One-time human step: Settings → Pages → Source → GitHub Actions. Done in Phase 1. `build_type` is `workflow`.
 
 Workflow file `.github/workflows/deploy.yml`, copied from the Vite static-deploy guide as fetched on 6 Dec 2026. Push to `main` and `workflow_dispatch`. Permissions `contents: read`, `pages: write`, `id-token: write`. Concurrency group `pages`. One `deploy` job, environment `github-pages`, `ubuntu-latest`. Steps: checkout `actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1` (v7), setup-node `actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1` (v7) with `node-version: lts/*` and `cache: npm`, `npm ci`, `npm run build`, configure-pages `actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d` (v6), upload-pages-artifact `actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9` (v5) with `path: './dist'`, deploy-pages `actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346` (v5).
 
