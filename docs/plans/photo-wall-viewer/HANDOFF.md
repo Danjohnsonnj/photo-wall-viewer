@@ -10,8 +10,8 @@ generated: { by: "agent", at: "2026-12-06T10:47:00-05:00" }
 
 **Goal:** Public GitHub Pages site for portrait mobile Safari. The live camera is the view. Photos sit on an invisible wall and never leave the phone.
 
-**Current phase:** Phase 3 - One sized photo - not started
-**Next action:** Implement Phase 3 only and stop at its human gate.
+**Current phase:** Phase 3 - One sized photo - awaiting phone check
+**Next action:** Do not recreate the photo files. If the latest deploy.yml run did not succeed, stop and do not ask for UAT. Poll the live URL until the body contains that run's headSha. When it matches, ask Daniel to run the Phase 3 UAT and stop. Do not start Phase 4.
 
 **Hard invariants:** Photos never leave the phone. v1 is portrait only, one view, no Siri or voice, no LiDAR, and no paid tracker.
 
