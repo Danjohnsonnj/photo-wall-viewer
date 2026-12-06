@@ -17,7 +17,26 @@
         height: 100%;
       }
 
-      main {
+      video,
+      canvas {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+
+      video {
+        object-fit: cover;
+      }
+
+      #overlay {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        pointer-events: none;
         padding-top: 16px;
         padding-top: max(16px, env(safe-area-inset-top));
         padding-right: 16px;
@@ -27,10 +46,23 @@
         padding-left: 16px;
         padding-left: max(16px, env(safe-area-inset-left));
       }
+
+      #overlay p,
+      #overlay button {
+        margin: 0;
+        pointer-events: auto;
+      }
     </style>
   </head>
   <body>
-    <main>Photo wall</main>
+    <video playsinline muted autoplay></video>
+    <canvas></canvas>
+    <div id="overlay">
+      <p id="message"></p>
+      <button type="button" id="ask"></button>
+      <p id="hint" hidden></p>
+      <button type="button" id="add" hidden></button>
+    </div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
