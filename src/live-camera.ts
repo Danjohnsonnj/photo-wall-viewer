@@ -36,5 +36,12 @@ export function showStream(
 ): Promise<void> {
   video.srcObject = stream;
   video.muted = true;
+  video.playsInline = true;
   return video.play();
+}
+
+export function stopStream(stream: { getTracks(): { stop(): void }[] }): void {
+  for (const track of stream.getTracks()) {
+    track.stop();
+  }
 }

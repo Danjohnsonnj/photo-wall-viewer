@@ -60,23 +60,55 @@ describe("requestCameraStream", () => {
 });
 
 describe("showStream", () => {
-  it("attaches the stream, mutes the video, and returns play()", async () => {
+  it("sets playsInline, mutes the video, attaches the stream, and returns play()", async () => {
     const { showStream } = await import("./live-camera");
     const stream = {} as MediaStream;
     const playPromise = Promise.resolve();
+    let playsInlineWhenPlayWasCalled = false;
     const video = {
       srcObject: null as MediaStream | null,
       muted: false,
+      playsInline: false,
       play(): Promise<void> {
+        playsInlineWhenPlayWasCalled = this.playsInline;
         return playPromise;
       },
     };
 
     const result = showStream(video as HTMLVideoElement, stream);
 
-    expect(video.srcObject).toBe(stream);
+    expect(playsInlineWhenPlayWasCalled).toBe(true);
+    expect(video.playsInline).toBe(true);
     expect(video.muted).toBe(true);
+    expect(video.srcObject).toBe(stream);
     expect(result).toBe(playPromise);
+  });
+});
+
+describe("stopStream", () => {
+  it("stops every track on the stream", async () => {
+    const { stopStream } = await import("./live-camera");
+    const stopped: string[] = [];
+    const stream = {
+      getTracks() {
+        return [
+          {
+            stop() {
+              stopped.push("first");
+            },
+          },
+          {
+            stop() {
+              stopped.push("second");
+            },
+          },
+        ];
+      },
+    };
+
+    stopStream(stream);
+
+    expect(stopped).toEqual(["first", "second"]);
   });
 });
 

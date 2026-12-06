@@ -12,6 +12,7 @@ import {
   retryText,
   settingsText,
   showStream,
+  stopStream,
   tapAsk,
 } from "./live-camera";
 import { startScene } from "./scene";
@@ -132,8 +133,15 @@ askButton.addEventListener("click", () => {
     (stream) => {
       flow = grant(flow);
       render();
-      showStream(video, stream).catch(() => {});
-      beginScene();
+      showStream(video, stream).then(
+        () => {
+          beginScene();
+        },
+        () => {
+          stopStream(stream);
+          showPictureFailure();
+        },
+      );
     },
     () => {
       flow = deny(flow);
