@@ -10,8 +10,8 @@ generated: { by: "agent", at: "2026-12-06T10:47:00-05:00" }
 
 **Goal:** Public GitHub Pages site for portrait mobile Safari. The live camera is the view. Photos sit on an invisible wall and never leave the phone.
 
-**Current phase:** Phase 1 - Publish the Vite page - not started
-**Next action:** Implement Phase 1 only, using the build steps in phases.md, and stop at its human gate.
+**Current phase:** Phase 1 - Publish the Vite page - awaiting publish check
+**Next action:** Do not recreate the Vite files. If Pages build_type is not workflow, PUT build_type=workflow; on 401, 403, or 404 stop and tell Daniel to set Settings → Pages → Source → GitHub Actions. Then take the latest deploy.yml run. If its conclusion is not success, stop and do not ask for UAT. If it succeeded, poll the live URL until the body contains that run's headSha and does not contain Jekyll. On timeout stop and do not ask for UAT. When the poll matches, ask Daniel to run the Phase 1 UAT and stop.
 
 **Hard invariants:** Photos never leave the phone. v1 is portrait only, one view, no Siri or voice, no LiDAR, and no paid tracker.
 

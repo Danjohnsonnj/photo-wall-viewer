@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="photo-wall-build" content="__PHOTO_WALL_BUILD__" />
+    <title>Photo wall</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #111;
+        color: #f5f5f5;
+        height: 100%;
+      }
+
+      main {
+        padding-top: 16px;
+        padding-top: max(16px, env(safe-area-inset-top));
+        padding-right: 16px;
+        padding-right: max(16px, env(safe-area-inset-right));
+        padding-bottom: 16px;
+        padding-bottom: max(16px, env(safe-area-inset-bottom));
+        padding-left: 16px;
+        padding-left: max(16px, env(safe-area-inset-left));
+      }
+    </style>
+  </head>
+  <body>
+    <main>Photo wall</main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
